@@ -43,13 +43,13 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
           npm i -g github:ychetra/lookci
 
-      # lookci never builds your app. Build a simulator .app the same way your CI already does.
-      # The output path must match `app.ios` in lookci.yml. React Native / Flutter: run your usual
-      # simulator build (e.g. `flutter build ios --simulator --debug`) instead.
       # Pin Xcode: its version is part of the fingerprint, and the image's default changes often.
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode_16.4.app # edit: an Xcode on your runner image
 
+      # lookci never builds your app. Build a simulator .app the same way your CI already does.
+      # The output path must match `app.ios` in lookci.yml. React Native / Flutter: run your usual
+      # simulator build (e.g. `flutter build ios --simulator --debug`) instead.
       - name: Build the app for the simulator
         run: |
           xcodebuild -scheme MyApp \
