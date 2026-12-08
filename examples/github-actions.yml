@@ -64,6 +64,7 @@ jobs:
         with:
           name: lookci-runs
           path: .lookci/runs
+          include-hidden-files: true # .lookci is hidden; upload-artifact v4.4+ skips hidden files by default
           retention-days: 14
 
       - name: Seed baselines
@@ -76,3 +77,5 @@ jobs:
         with:
           name: lookci-baselines
           path: .lookci/baselines
+          include-hidden-files: true
+          if-no-files-found: error
