@@ -6,7 +6,7 @@
 #   Semantics(identifier: 'last-synced', child: Text('Synced 2 min ago'))
 # `identifier` (Flutter 3.19+) becomes the iOS accessibilityIdentifier: list it under
 # `determinism.masks` in lookci.yml to paint out content that changes on every run.
-# Icon-only buttons need a `label` (or IconButton's `tooltip`), or `lookci audit` reports missing-label.
+# Give icon-only buttons a `label` (or IconButton's `tooltip`) so screen readers and the a11y diff can name them.
 #
 # Build: `flutter build ios --simulator --debug`, then set `app.ios` in lookci.yml to
 # build/ios/iphonesimulator/Runner.app.
