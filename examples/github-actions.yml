@@ -2,12 +2,14 @@
 #
 # Baselines are stored per device fingerprint (platform, device, iOS runtime, Xcode, macOS, CPU arch).
 # A baseline accepted on your Mac will not match this runner, so the runner needs its own:
-#   1. Un-ignore `.lookci/baselines/` in your .gitignore (runs stay ignored).
+#   1. In .gitignore, replace `.lookci/` with these two lines (git can't un-ignore inside an ignored folder):
+#        .lookci/*
+#        !.lookci/baselines/
 #   2. Run this workflow by hand with "seed baselines" ticked. It captures, accepts, and uploads
 #      `.lookci/baselines` as an artifact.
 #   3. Download that artifact, review the PNGs, and commit them under `.lookci/baselines/`.
-# Pin `runs-on` to a fixed image (e.g. macos-15) so a runner upgrade doesn't change the fingerprint
-# under you. When it does change, diff reports every screen as NEW: reseed.
+# Pin `runs-on` to a fixed image (e.g. macos-15) and `device.ios.runtime` in lookci.yml. Image updates
+# can still bump Xcode or macOS, which changes the fingerprint: diff then reports every screen as NEW, so reseed.
 name: lookci
 
 on:
@@ -63,7 +65,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lookci-runs
-          path: .lookci/runs
+          # review.html links to ../../baselines, so upload both folders
+          path: |
+            .lookci/runs
+            .lookci/baselines
           include-hidden-files: true # .lookci is hidden; upload-artifact v4.4+ skips hidden files by default
           retention-days: 14
 
