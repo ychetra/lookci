@@ -9,7 +9,7 @@
 #      `.lookci/baselines` as an artifact.
 #   3. Download that artifact, review the PNGs, and commit them under `.lookci/baselines/`.
 # Pin `runs-on` to a fixed image (e.g. macos-15) and `device.ios.runtime` in lookci.yml. Image updates
-# can still bump Xcode or macOS, which changes the fingerprint: diff then reports every screen as NEW, so reseed.
+# can still drop your Xcode or bump macOS, which changes the fingerprint: diff then reports every screen as NEW, so reseed.
 name: lookci
 
 on:
@@ -46,6 +46,10 @@ jobs:
       # lookci never builds your app. Build a simulator .app the same way your CI already does.
       # The output path must match `app.ios` in lookci.yml. React Native / Flutter: run your usual
       # simulator build (e.g. `flutter build ios --simulator --debug`) instead.
+      # Pin Xcode: its version is part of the fingerprint, and the image's default changes often.
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app # edit: an Xcode on your runner image
+
       - name: Build the app for the simulator
         run: |
           xcodebuild -scheme MyApp \
