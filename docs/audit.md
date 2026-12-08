@@ -5,8 +5,8 @@
 ```
 home  ok
 settings
-  missing-label  button  [id close]
-  small-target  button "Info"  24×24 pt
+  missing-label  textfield  [id email]
+  small-target  textfield "Code"  120×30 pt
   truncated  text "Your plan renews on the 3rd of every…"
 ```
 
@@ -18,9 +18,9 @@ settings
 
 **Flags:** an interactive element with no accessibility label. A text field that has a value is exempt.
 
-**Why it matters:** VoiceOver reads the label aloud. Without one, an icon-only button is announced as just "button", and the user can't tell what it does. See Apple HIG: [Accessibility › VoiceOver](https://developer.apple.com/design/human-interface-guidelines/accessibility#VoiceOver).
+**Why it matters:** VoiceOver reads the label aloud. Without one, a field is announced as just "text field", and an icon-only button as just "button", and the user can't tell what it is for. See Apple HIG: [Accessibility › VoiceOver](https://developer.apple.com/design/human-interface-guidelines/accessibility#VoiceOver).
 
-**Sample finding:** `missing-label  button  [id close]`
+**Sample finding:** `missing-label  textfield  [id email]`
 
 **Fix:** SwiftUI `.accessibilityLabel("Close")`, UIKit `accessibilityLabel`, React Native `accessibilityLabel`, Flutter `Semantics(label: ...)` or `IconButton(tooltip: ...)`.
 
@@ -32,7 +32,7 @@ settings
 
 **Why it matters:** small targets are hard to hit, especially for people with limited dexterity, and lead to mis-taps on neighbouring controls. Apple recommends a hit target of at least 44×44 pt. See Apple HIG: [Accessibility › Buttons and controls](https://developer.apple.com/design/human-interface-guidelines/accessibility#Buttons-and-controls).
 
-**Sample finding:** `small-target  button "Info"  24×24 pt`
+**Sample finding:** `small-target  textfield "Code"  120×30 pt`
 
 **Fix:** enlarge the tappable frame, not the icon: SwiftUI `.frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())`, React Native `hitSlop` plus a larger `Pressable`, Flutter `BoxConstraints(minWidth: 44, minHeight: 44)`. lookci measures the accessibility frame, so a `hitSlop` that doesn't change it will still be reported.
 
