@@ -3,14 +3,16 @@
 `lookci audit [--run <id>]` checks the accessibility tree of every screen in a run (the latest by default) and exits 1 if any screen has a finding. The rules are deterministic: no model, no network. They live in `auditA11y` in [`src/a11y.ts`](../src/a11y.ts).
 
 ```
+home  ok
 settings
   missing-label  button  [id close]
   small-target  button "Info"  24×24 pt
   truncated  text "Your plan renews on the 3rd of every…"
-home  ok
 ```
 
 "Interactive" below means an element with one of these roles: `button`, `link`, `switch`, `checkbox`, `textfield`, `slider`, `tab`, `menuitem`, `cell`.
+
+**iOS limit today:** Maestro 2.13 does not report element types on iOS, so lookci can only tell text fields apart (by their hint). On iOS, `missing-label` and `small-target` run on text fields only; buttons, switches and the rest are covered once Maestro exposes their roles (Android support is planned for v2.1). `truncated` runs on every element.
 
 ## `missing-label`
 
