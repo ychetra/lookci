@@ -103,7 +103,7 @@ codex mcp add lookci -- lookci mcp                 # Codex
 agy mcp add lookci -- lookci mcp                   # Antigravity
 ```
 
-Then give your agent the loop in [`skills/lookci/SKILL.md`](skills/lookci/SKILL.md) (as a skill, or pasted into `AGENTS.md`). For several changed screens, [`skills/lookci-swarm/SKILL.md`](skills/lookci-swarm/SKILL.md) fans review out to at most three subagents (five for six or more changed screens) on a cheap model, and caches their verdicts so a screen whose pixels, tree and baseline are unchanged is reviewed once (screens with masked live regions are always re-reviewed).
+Then give your agent the loop in [`skills/lookci/SKILL.md`](skills/lookci/SKILL.md) (as a skill, or pasted into `AGENTS.md`). For several changed screens, [`skills/lookci-swarm/SKILL.md`](skills/lookci-swarm/SKILL.md) fans review out to at most three subagents (five for six or more changed screens) on a cheap model, and caches their verdicts so a screen whose pixels, tree and baseline are unchanged is reviewed once (screens with masked live regions are always re-reviewed). When a fix is a design choice, [`skills/lookci-design-options/SKILL.md`](skills/lookci-design-options/SKILL.md) researches how the same niche solves it, then shows two to four prototypes and waits for your pick.
 
 ## How it stays deterministic
 

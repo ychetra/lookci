@@ -18,3 +18,11 @@ test("swarm skill covers every stored concern and the design passes (D28)", asyn
   for (const c of CONCERNS) assert.match(skill, new RegExp("^\\| `" + c + "` \\|", "m"), `concern table row for ${c}`);
   for (const pass of [/squint/i, /three weakest details/i, /-design\/SKILL\.md/]) assert.match(skill, pass);
 });
+
+test("design-options skill researches the niche, then shows a pick sheet (D29)", () => {
+  const skill = readFileSync(new URL("../skills/lookci-design-options/SKILL.md", import.meta.url), "utf8");
+  assert.match(skill, /^---\nname: lookci-design-options\ndescription: .+\n---/);
+  for (const must of [/App Store/, /Google Play/, /-design\/SKILL\.md/, /Recommended/, /Waiting for your pick\. Nothing is changed yet\./]) assert.match(skill, must);
+  const lookci = readFileSync(new URL("../skills/lookci/SKILL.md", import.meta.url), "utf8");
+  assert.match(lookci, /skills\/lookci-design-options\/SKILL\.md/);
+});
