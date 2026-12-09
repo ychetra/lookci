@@ -15,7 +15,7 @@ Read `mode:` in `lookci.yml`. The user's words win: "review mode" is `review`, "
 
 1. **Capture:** `capture {affectedSince: "<base branch>"}` (or `{screens: [...]}`). Done when you hold a run id.
 2. **Diff:** `diff {}`. Done when every screen is `unchanged`, or `CHANGED`, `NEW` and `MISSING` screens are listed. Capture stays serial on one device.
-3. **Review:** `review {runId}`. One changed screen: act on its lines. More than one: run the `lookci-swarm` skill, which returns the same findings plus verdicts.
+3. **Review:** `review {runId}`. One changed screen: act on its lines, and run the `lookci-swarm` `design` passes on it yourself. More than one: run the `lookci-swarm` skill, which returns the same findings plus verdicts.
 4. **Task list:** merge into ONE list, numbered per screen:
    `#n  <screen>  <severity>  <concern>  <rect>  <note> → <proposed fix>`
    - `suggest` is taste. List it as a suggestion, never as a bug.
@@ -43,12 +43,7 @@ Per changed screen, in order:
 
 ## Design choices
 
-A fix is a design choice when more than one answer is reasonable: layout, spacing, colour, component, copy tone, any `suggest` item, or a redesign the user asked for. Never pick one silently.
-1. Write ONE self-contained HTML file: 2–4 options side by side, labelled A–D, plain HTML and inline CSS, just enough content to judge (the affected component, not the whole app). One-line trade-off under each.
-2. Show it: your HTML preview/render tool if you have one; otherwise give the file path.
-3. Ask which to use (question UI, recommended option first). Implement only the pick, then continue the pipeline.
-
-Review mode: do this per screen. YOLO: fix the unambiguous items first, then ask about all design choices in one round at the end. Skip it only if the user said not to ask.
+A fix is a design choice when more than one answer is reasonable: layout, spacing, colour, component, copy tone, any `suggest` item, or a redesign the user asked for. The human picks it. Follow [`skills/lookci-design-options/SKILL.md`](../lookci-design-options/SKILL.md): research how the same niche solves it, build 2–4 prototypes from those references, show the pick sheet, ask, and implement only the pick. Skip it only if the user said not to ask.
 
 ## Rules
 

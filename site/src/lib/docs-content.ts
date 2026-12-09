@@ -60,9 +60,9 @@ export const modes = [
 export const modeNote =
   "Set mode in lookci.yml or pass it to the swarm skill. In both modes the agent never moves a baseline and ends by telling you to run lookci accept. Taste findings (severity suggest) never block and are not auto-fixed; put brand choices in style.allow.";
 
-// D24, mirrored from skills/lookci/SKILL.md "Design choices".
+// D24/D29, mirrored from skills/lookci-design-options/SKILL.md.
 export const designChoices = {
-  what: "When a fix has more than one reasonable answer (layout, spacing, colour, component, copy tone, any suggest item), the agent never picks silently. It writes one self-contained HTML file with 2–4 options labelled A–D in plain HTML and inline CSS, a one-line trade-off under each, shows it, and asks which to use. It implements only your pick, then continues.",
+  what: "When a fix has more than one reasonable answer (layout, spacing, colour, component, copy tone, any suggest item), the agent never picks silently. It first researches how apps in the same niche solve it (App Store and Google Play listings of the category leader and competitors, HIG or Material 3) and saves 3–6 references. Then it builds 2–4 plain HTML prototypes from them and shows one pick sheet: the flagged crop with its rect, the references, and options A–D, each with a one-line trade-off and one marked Recommended. It waits for your pick and builds only that, then continues.",
   when: [
     ["Review mode", "asks per screen, as it walks each one."],
     ["YOLO", "fixes the unambiguous items first, then asks about every design choice in one round at the end."],
@@ -110,7 +110,7 @@ export const checks: { name: string; sev: string; fires: string }[] = [
   { name: "placeholder-copy", sev: "warn", fires: "Lorem ipsum, John Doe, TODO, stub emails, undefined" },
   { name: "vague-error", sev: "suggest", fires: "“Something went wrong”, bare “Error”" },
 ];
-export const concerns = "top, bottom, overflow, pixel, slop";
+export const concerns = "top, bottom, overflow, pixel, slop, design";
 
 export const screenKinds = [
   { kind: "current", what: "the run's PNG" },
