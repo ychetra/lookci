@@ -10,7 +10,7 @@ You are the lead. Capture stays serial on one device, and lookci boots and shuts
 ## Steps
 
 1. **Capture and diff** per the `lookci` skill, steps 1–2 (`affectedSince` first). Done when you hold the **changed pairs**: each `CHANGED` or `NEW` screen with its run id. A matrix capture has one run per device and variant; the same screen on two devices is two pairs.
-2. **Read the cache:** no pairs means skip to step 5. Otherwise `review {runId, screens: [<changed>]}` per run. Each `cached  <screen>  <concern>  <note>` line is a verdict on identical pixels, tree, baseline and masks: reuse it. Done when you hold every (run, screen, concern) with no `cached` line. Cached ones are never re-reviewed, except `design`: its note contains `skill <sha8>` (first 8 hex of `shasum -a 256` of the design skill) or `skill none`, and a cached `design` line without the current tag is a miss. If the app repo has `.claude/skills/<repo>-design/SKILL.md`, read it and copy its measurable rules (type sizes, radius, accent spots, tokens) and its tag into the `design` brief.
+2. **Read the cache:** no pairs means skip to step 5. Otherwise `review {runId, screens: [<changed>]}` per run. Each `cached  <screen>  <concern>  <note>` line is a verdict on identical pixels, tree, baseline and masks: reuse it. Done when you hold every (run, screen, concern) with no `cached` line. Cached ones are never re-reviewed, except `design`: its note contains `skill <sha8>` (first 8 hex of `shasum -a 256` of the design skill) or `skill none`, and a cached `design` line without the current tag is a miss. Always put the current tag in the `design` brief; if the app repo has `.claude/skills/<repo>-design/SKILL.md`, also copy its measurable rules (type sizes, radius, accent spots, tokens).
 3. **Fan out** only when at least two pairs still need review. ONE message, at most 3 subagents, grouped as in the table. Use 6 (one per concern) only for 6 or more pairs. Run them on the cheapest capable model (Haiku or Sonnet in Claude Code; the host's small fast tier elsewhere). Give each the brief below with only its concern's findings and `annotated` images. Done when all have returned.
 4. **Store verdicts:** `review {runId, verdicts: [{screen, concern, note}]}` for every returned verdict. Done when each pair from step 2 shows a `cached` line.
 5. **Merge:** hand the findings and verdicts back to the `lookci` skill, step 4 (one numbered task list per screen, headed by device and variant for a matrix). A verdict `regression` becomes a task; `intended` goes to `explain_intent`; `ok` adds nothing except its `suggest` notes, which become suggestions.
@@ -32,7 +32,7 @@ You are the lead. Capture stays serial on one device, and lookci boots and shuts
 
 ### `design` passes
 
-On `screen {screen, kind: "current"}`. Each failed pass adds a line; join them into the screen's one verdict, `regression` if any pass is, and begin its sentence (after the rect) with the skill tag from the brief:
+On `screen {screen, kind: "current"}`. Return one line per failed pass, each with its own verdict, severity, rect and the skill tag from the brief at the start of its sentence; store them together as the screen's one `design` note, one line per pass. In step 5 each `regression` line is a task and each `suggest` line a suggestion. Passes:
 
 1. **Squint:** view the screen as a blurred thumbnail. The hierarchy still reads and there is exactly one focal point; two competing focal points or a flat grey page fails (`regression`, warn).
 2. **Three weakest details:** judge it as a top studio's design lead would and name the three weakest details across alignment, spacing rhythm, type pairing, colour weight and copy (`suggest`, one line each).
@@ -43,4 +43,4 @@ A verdict `note` is that line minus the screen name, under 2000 characters.
 ## Rules
 
 - Subagents hold `review` and `screen`; the lead alone runs `capture`, builds, simulators, `explain_intent` and code edits. `lookci accept` stays with the human.
-- One screen needing review: the lead reads its findings directly.
+- One screen needing review: the lead reads its findings directly and runs the `design` passes itself, storing the verdict as in step 4.

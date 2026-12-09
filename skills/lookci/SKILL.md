@@ -15,7 +15,7 @@ Read `mode:` in `lookci.yml`. The user's words win: "review mode" is `review`, "
 
 1. **Capture:** `capture {affectedSince: "<base branch>"}` (or `{screens: [...]}`). Done when you hold a run id.
 2. **Diff:** `diff {}`. Done when every screen is `unchanged`, or `CHANGED`, `NEW` and `MISSING` screens are listed. Capture stays serial on one device.
-3. **Review:** `review {runId}`. One changed screen: act on its lines. More than one: run the `lookci-swarm` skill, which returns the same findings plus verdicts.
+3. **Review:** `review {runId}`. One changed screen: act on its lines, and run the `lookci-swarm` `design` passes on it yourself. More than one: run the `lookci-swarm` skill, which returns the same findings plus verdicts.
 4. **Task list:** merge into ONE list, numbered per screen:
    `#n  <screen>  <severity>  <concern>  <rect>  <note> → <proposed fix>`
    - `suggest` is taste. List it as a suggestion, never as a bug.

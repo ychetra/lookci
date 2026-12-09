@@ -9,7 +9,7 @@ A design choice gets **evidence before taste**: look at what shipped apps in the
 
 ## 1. Frame the problem
 
-Write down the **flagged element**: screen, what is wrong in one line, and its rect in pt from the frame tree (`x 16 y 412 w 358 h 44 pt`). Crop it from the `current` image (`screen {screen, kind: "current"}`) with ~16 pt of margin.
+Write down the **flagged element**: screen, what is wrong in one line, and its rect in pt from the frame tree (`x 16 y 412 w 358 h 44 pt`). Crop it from the `current` image (`screen {screen, kind: "current"}`) with 16 pt of margin; the PNG is in pixels, so multiply the rect and margin by the scale (PNG width ÷ root frame width in pt) first.
 
 Name the **niche** in two words (`habit tracker`, `banking app`) and the **pattern** in two more (`settings row`, `empty state`, `paywall header`).
 
@@ -24,7 +24,7 @@ Use the browser (your browse/web tools) on free public sources only:
 - The competitors' own websites and help pages, which often show the screen you need.
 - The platform guideline for the pattern: Apple **HIG** or Material 3.
 
-Save 3–6 **references** next to the run (`runs/<id>/refs/`, resized to ≤ 600 px wide). For each, write one line: app, source URL, and the **one move worth stealing** (`Streaks: the time sits under the title, not beside it`).
+Save 3–6 **references** next to the run (`.lookci/runs/<id>/refs/`, which git ignores, resized to ≤ 600 px wide). For each, write one line: app, source URL, and the **one move worth stealing** (`Streaks: the time sits under the title, not beside it`).
 
 Done when you have at least 3 references from at least 2 different apps, each with its source and the move worth stealing.
 
@@ -41,7 +41,7 @@ Done when every option has a reference, a one-line trade-off and passes the desi
 
 ## 4. Show the pick sheet
 
-Write ONE self-contained HTML file (`runs/<id>/options-<screen>.html`), laid out like the "It asks before it redesigns" section on the lookci site:
+Write ONE self-contained HTML file (`.lookci/runs/<id>/options-<screen>.html`), laid out like the "It asks before it redesigns" section on the lookci site:
 1. **The row it flagged:** the crop with its rect in pt and the one-line problem.
 2. **What the niche does:** the reference thumbnails, each captioned with app, source and the move worth stealing.
 3. **Its prototypes. Pick one:** cards A–D side by side, each with the prototype, its trade-off, its `From:` line and a `Pick A` label; the Recommended card is marked.
