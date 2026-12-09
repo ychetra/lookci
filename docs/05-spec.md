@@ -149,7 +149,7 @@ Interactive roles: `button, link, switch, checkbox, textfield, slider, tab, menu
 | `placeholder-copy` | slop | warn | Lorem ipsum, John/Jane Doe, TODO, `@email.com`-style stub address, Untitled, undefined/null/NaN, `$0.00` on 3+ elements |
 | `vague-error` | slop | suggest | "Something went wrong", "An error occurred", "Error" alone |
 
-Region concerns (D21) pick the checks their agent reads: `top` = insets, overlap; `bottom` = insets, overlap; `overflow` = clipped, layout, a11y (truncated); `pixel` = pixel; `slop` = contrast, a11y, copy, emoji-icon, placeholder-copy, vague-error. Agents split `insets`/`overlap` findings by rect: top if it starts in the upper half, bottom otherwise.
+Region concerns (D21) pick the checks their agent reads: `top` = insets, overlap; `bottom` = insets, overlap; `overflow` = clipped, layout, a11y (truncated); `pixel` = pixel; `slop` = contrast, a11y, copy, emoji-icon, placeholder-copy, vague-error; `design` (D28) = no check, judgement only (squint, three weakest details, the repo's `<repo>-design` skill rules). Agents split `insets`/`overlap` findings by rect: top if it starts in the upper half, bottom otherwise.
 
 ### 3.6 Config (`lookci.yml`, trust boundary: strict schema, unknown keys are errors)
 
@@ -188,7 +188,7 @@ Server: `lookci mcp` (stdio). Names are short; clients namespace them (`mcp__loo
 | `diff` | `{ runId?: string }` (default: every run of the latest capture, which must have finished, §1.2) | §3.3 text | M1 |
 | `screen` | `{ screen: string, kind: "current" \| "baseline" \| "diff" \| "a11y" \| "annotated" \| "compare", runId? }` | PNG image content, or tree JSON. `annotated` = current PNG with each `review` finding boxed and numbered in `formatReview` order; `compare` = baseline (with its findings) \| arrow \| current (green checks on fixed findings), a tool error when there is no baseline (D20) | M1 |
 | `audit` | `{ runId? }` | §3.4 findings as text | M1 |
-| `review` | `{ runId?, screens?, checks?, verdicts? }` | 11 checks (§3.5): one line per finding with rect in pt (docs/06-ux-cases.md, D17, D21). `verdicts[].concern` is `top`, `bottom`, `overflow`, `pixel` or `slop` (D21). `screens`/`checks` slice it; `verdicts` stores swarm verdicts, listed as `cached` lines while the screen's PNG + tree + baseline + masks hash is unchanged (D19) | M1 |
+| `review` | `{ runId?, screens?, checks?, verdicts? }` | 11 checks (§3.5): one line per finding with rect in pt (docs/06-ux-cases.md, D17, D21). `verdicts[].concern` is `top`, `bottom`, `overflow`, `pixel`, `slop` or `design` (D21, D28). `screens`/`checks` slice it; `verdicts` stores swarm verdicts, listed as `cached` lines while the screen's PNG + tree + baseline + masks hash is unchanged (D19) | M1 |
 | `explain_intent` | `{ screen: string, note: string, runId? }` | ack; note stored in `intent.json`, shown in review HTML and later the PR | M1 |
 | `pr_status` | `{ pr: number }` | portal check state + reviewer comments | **M2** (no stub in M1: dead tools waste agent tokens) |
 

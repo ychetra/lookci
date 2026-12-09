@@ -29,8 +29,8 @@ export const runLabel = (r: Pick<RunMeta, "fingerprint">): string => r.fingerpri
 export const newRunId = () => new Date().toISOString().replace(/[:.]/g, "-");
 
 export type ScreenKind = "current" | "baseline" | "diff" | "a11y";
-/** Swarm review region concerns (D21, skills/lookci-swarm). Verdicts are opaque agent text; lookci only stores them. */
-export const CONCERNS = ["top", "bottom", "overflow", "pixel", "slop"] as const;
+/** Swarm review concerns: regions (D21) plus `design` (D28), skills/lookci-swarm. Verdicts are opaque agent text; lookci only stores them. */
+export const CONCERNS = ["top", "bottom", "overflow", "pixel", "slop", "design"] as const;
 export type Concern = (typeof CONCERNS)[number];
 
 const SAFE_KEY = /^[A-Za-z0-9][A-Za-z0-9._@-]*$/;

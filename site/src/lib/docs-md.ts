@@ -43,7 +43,7 @@ ${modeNote}
 
 ${checks.map((c) => `- \`${c.name}\` (${c.sev}): ${c.fires}`).join("\n")}
 
-Swarm concerns (region agents): ${concerns}.
+Swarm concerns: ${concerns}.
 
 ## Determinism
 

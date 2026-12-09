@@ -116,7 +116,7 @@ const sections = [
       <ul class="mt-3 flex flex-wrap gap-1.5 list-none p-0" aria-label="Checks review runs">
         {checks.map((c) => <li class={c.sev === "suggest" ? "pchip pchip-m2" : "pchip"} title={c.fires}>{c.name}</li>)}
       </ul>
-      <p class="mt-2 text-[12.5px]" style="color: var(--fg-subtle);">11 checks, one line per finding. Dashed = <code class="font-mono">suggest</code>, never a failure. Swarm regions: <code class="font-mono">{concerns}</code>.</p>
+      <p class="mt-2 text-[12.5px]" style="color: var(--fg-subtle);">11 checks, one line per finding. Dashed = <code class="font-mono">suggest</code>, never a failure. Swarm concerns: <code class="font-mono">{concerns}</code>.</p>
     </section>
 
     <section id="modes" class="doc-section">

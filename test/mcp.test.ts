@@ -174,6 +174,8 @@ test("review caches swarm verdicts by screen content (PNG + tree + baseline + ma
   await store.finishRun(moved);
   assert.doesNotMatch(textOf(await call("review", { checks: ["copy"] })), /cached/);
   assert.equal((await call("review", { runId, verdicts: [{ screen: "home", concern: "vibes", note: "x" }] })).isError, true);
+  // D28: the design concern (squint, weakest details, design-skill rules) is stored like the region concerns.
+  assert.match(textOf(await call("review", { runId, checks: ["copy"], verdicts: [{ screen: "home", concern: "design", note: "regression  warn  4 type sizes, skill allows 3" }] })), /^cached  home  design  regression  warn  4 type sizes/m);
   assert.equal((await call("review", { runId, verdicts: [{ screen: "../x", concern: "slop", note: "x" }] })).isError, true);
   // Changing the masks changes the diff the verdict judged: a miss.
   await store.writeVerdict(moved, "home", "pixel", "fine", ["clock"]);

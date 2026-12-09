@@ -11,3 +11,10 @@ test("CI example uploads the hidden .lookci folders", () => {
   // upload-artifact v4.4+ skips hidden files unless told otherwise, so these would upload nothing
   for (const s of uploads) assert.equal(s.with["include-hidden-files"], true, s.name);
 });
+
+test("swarm skill covers every stored concern and the design passes (D28)", async () => {
+  const { CONCERNS } = await import("../src/store.ts");
+  const skill = readFileSync(new URL("../skills/lookci-swarm/SKILL.md", import.meta.url), "utf8");
+  for (const c of CONCERNS) assert.match(skill, new RegExp("^\\| `" + c + "` \\|", "m"), `concern table row for ${c}`);
+  for (const pass of [/squint/i, /three weakest details/i, /-design\/SKILL\.md/]) assert.match(skill, pass);
+});

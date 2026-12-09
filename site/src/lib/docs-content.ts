@@ -110,7 +110,7 @@ export const checks: { name: string; sev: string; fires: string }[] = [
   { name: "placeholder-copy", sev: "warn", fires: "Lorem ipsum, John Doe, TODO, stub emails, undefined" },
   { name: "vague-error", sev: "suggest", fires: "“Something went wrong”, bare “Error”" },
 ];
-export const concerns = "top, bottom, overflow, pixel, slop";
+export const concerns = "top, bottom, overflow, pixel, slop, design";
 
 export const screenKinds = [
   { kind: "current", what: "the run's PNG" },
