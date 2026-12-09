@@ -41,3 +41,18 @@ test("default design rules: a catalog of measurable slop tells every design skil
   assert.match(read("lookci-design-grill/template.html"), /^<!doctype html>/);
   assert.match(read("lookci/SKILL.md"), /skills\/lookci-design-grill\/SKILL\.md/);
 });
+
+test("interaction feedback: source and flow rules, a feedback map in the grill (D31)", () => {
+  const read = (p: string) => readFileSync(new URL("../skills/" + p, import.meta.url), "utf8");
+  const rules = read("lookci/design-rules.md");
+  const kinds = new Map([...rules.matchAll(/^\| `([a-z0-9-]+)` \| ([A-Z]) \|/gm)].map(m => [m[1], m[2]]));
+  for (const id of ["haptic-spray", "haptic-double", "haptic-raw-vibrate", "press-state-missing", "alert-for-everything", "sound-without-optin"]) assert.equal(kinds.get(id), "C", id);
+  for (const id of ["dead-tap", "loading-blank", "toast-for-visible-effect"]) assert.equal(kinds.get(id), "F", id);
+  for (const id of ["spinner-for-known-shape"]) assert.equal(kinds.get(id), "S", id);
+  for (const id of ["haptic-silent-outcome", "error-in-toast"]) assert.equal(kinds.get(id), "J", id);
+  assert.ok(!kinds.has("disabled-no-reason"), "deferred until the frame tree keeps enabled");
+  assert.match(rules, /\*\*C\*\* means/);
+  assert.match(rules, /\*\*F\*\* means .*never adds a tap/);
+  assert.match(read("lookci-swarm/SKILL.md"), /kind C .*app source/);
+  assert.match(read("lookci-design-grill/SKILL.md"), /\*\*Feedback map:\*\*/);
+});

@@ -19,11 +19,13 @@ The **floor** under every direction is lookci's default rules, [`skills/lookci/d
    2. Accent colour and typeface pairing.
    3. Density, corner radius, motion.
    4. Dark mode treatment and the one primary button.
+   5. Feedback: which events get a haptic, and whether the app plays any sound.
    Then render the merged pick once, light and dark, at phone width. Done when the owner says yes to that render.
-5. **Write it down.** Create `.claude/skills/<repo>-design/SKILL.md` in the app repo with four sections:
+5. **Write it down.** Create `.claude/skills/<repo>-design/SKILL.md` in the app repo with five sections:
    - **Source of truth:** the theme/token file path.
    - **References:** `design/refs/` and its `NOTES.md`.
    - **Rules:** 6–8 rules from the picks, each **countable** on a screenshot, the way lookci's swarm checks them: `type sizes: 13, 15, 17, 28 only`, `radius 12 on cards, 999 on chips`, `accent #C2552D on at most 1 element per screen`, `one filled button per screen`. A rule the owner did not pick falls back to the floor.
+   - **Feedback map:** one row per event the app has (tap, selection change, success, error, destructive action, long wait) → its haptic (the platform's semantic name, or none), its visual (pressed state, skeleton, inline message, toast with Undo) and its sound (none unless the owner wants one, behind a setting). Start from the policy in the default rules' interaction feedback section, and ask the owner only where it leaves a choice.
    - **Check before done:** capture with lookci, run `review` and the swarm `design` passes, fix every broken rule.
    Extend the repo's existing theme file with the new tokens (create one only if none exists, in the stack's own format), and list every value that changes existing screens. Done when the skill and tokens exist in the repo and every rule names a number, a hex value or a count.
 6. **Hand-off.** End with one question, naming the screens:

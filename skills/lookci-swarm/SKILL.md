@@ -24,7 +24,7 @@ You are the lead. Capture stays serial on one device, and lookci boots and shuts
 | `overflow` | overflow | `clipped`, `layout`, `a11y` | Clipping, truncation, text past its container, misaligned edges; largest on small phones and the large-text variant |
 | `pixel` | taste | `pixel` | Changed regions vs baseline: icons, colours, images |
 | `slop` | taste | `contrast`, `a11y`, `copy`, `emoji-icon`, `placeholder-copy`, `vague-error` | Contrast, tap targets, labels, doubled or placeholder copy, emoji icons |
-| `design` | taste | none | Weak design, not broken UI: the three passes below |
+| `design` | taste | none | Weak design, not broken UI: the four passes below |
 
 ## Subagent brief
 
@@ -37,10 +37,11 @@ On `screen {screen, kind: "current"}`. Return one line per failed pass, each wit
 1. **Squint:** view the screen as a blurred thumbnail. The hierarchy still reads and there is exactly one focal point; two competing focal points or a flat grey page fails (`regression`, warn).
 2. **Three weakest details:** judge it as a top studio's design lead would and name the three weakest details across alignment, spacing rhythm, type pairing, colour weight and copy (`suggest`, one line each).
 3. **Rule check:** count against each rule from the brief's rule source and quote both numbers: `4 type sizes, skill allows 3`, `radius 12 and 20, skill says 12`, `accent on 3 elements, skill allows 1`, `#5B5BD6 is not a token`. With the repo's design skill, a broken rule is `regression`, warn. With the default rules, each hit is `suggest` with its rule id (`gradient-wash: purple-to-blue fill behind the header`), and the screen gets one more `suggest` line: `no design skill: set a direction with lookci-design-grill`.
+4. **Interaction feedback:** rules of kind C read the app source, read-only (grep and read, no edits), for the files that draw this screen, and cite `file:line` in place of a rect. Rules of kind F read the flow file and compare the run's two captures around one tap the flow already makes; never add a tap. Same severity as pass 3. shortcut: C hits ride the screen's pixel cache, so a source-only change keeps the old verdict; add a source hash to the tag if that misleads.
 
 A verdict `note` is that line minus the screen name, under 2000 characters.
 
 ## Rules
 
-- Subagents hold `review` and `screen`; the lead alone runs `capture`, builds, simulators, `explain_intent` and code edits. `lookci accept` stays with the human.
+- Subagents hold `review` and `screen`, and the `design` subagent may also read the app source and flow files for pass 4; the lead alone runs `capture`, builds, simulators, `explain_intent` and code edits. `lookci accept` stays with the human.
 - One screen needing review: the lead reads its findings directly and runs the `design` passes itself, storing the verdict as in step 4.
