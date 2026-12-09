@@ -45,6 +45,8 @@ Per changed screen, in order:
 
 A fix is a design choice when more than one answer is reasonable: layout, spacing, colour, component, copy tone, any `suggest` item, or a redesign the user asked for. The human picks it. Follow [`skills/lookci-design-options/SKILL.md`](../lookci-design-options/SKILL.md): research how the same niche solves it, build 2–4 prototypes from those references, show the pick sheet, ask, and implement only the pick. Skip it only if the user said not to ask.
 
+**Direction before fixes.** When the `design` verdict says `no design skill` (slop found against lookci's default rules, [`design-rules.md`](design-rules.md)), the app has no direction yet, so single fixes would only trade one generic look for another. Offer [`skills/lookci-design-grill/SKILL.md`](../lookci-design-grill/SKILL.md) first: it sets the direction with the human and writes the repo's `<repo>-design` skill. Then re-run the `design` passes against that skill and take each remaining choice through design options.
+
 ## Rules
 
 - lookci boots and shuts down its own devices; don't run parallel captures or builds.

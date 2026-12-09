@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- lookci-design-grill sample sheet. Copy, then per direction edit: the .dN token block, the label, the refs line, and the screen copy (use the product's real words). -->
+<style>
+  :root{--font-sans:system-ui,-apple-system,sans-serif;--foreground:#111;--muted-foreground:#666;--border:#e4e4e7}
+  body{margin:24px;background:#fff;font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .col{display:flex;flex-direction:column;gap:8px}
+  .tag{font:600 13px/1.3 var(--font-sans);color:var(--foreground)}
+  .tag b{color:var(--muted-foreground);font-weight:500}
+  .refs{font:12px/1.4 var(--font-sans);color:var(--muted-foreground)}
+  .phone{background:var(--bg);color:var(--ink);font-family:var(--font);border-radius:22px;padding:14px 14px 16px;
+    box-shadow:0 0 0 1px var(--border),0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:var(--gap)}
+  .sb{display:flex;justify-content:space-between;font:600 10px/1 var(--font);color:var(--muted)}
+  .h{font:var(--hw) var(--hs)/1.1 var(--font);letter-spacing:var(--track);margin:4px 0 0}
+  .sub{font-size:12px;color:var(--muted);margin:0}
+  .card{background:var(--surface);border-radius:var(--r);padding:12px;border:var(--cardline)}
+  .k{font-size:10px;color:var(--muted);text-transform:var(--case);letter-spacing:.02em}
+  .v{font:var(--hw) 24px/1.1 var(--font);margin-top:4px}
+  .bar{height:4px;border-radius:4px;background:var(--line);margin-top:8px}
+  .bar i{display:block;height:100%;width:62%;border-radius:4px;background:var(--accent)}
+  .row{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .ck{width:16px;height:16px;border-radius:var(--ckr);border:1.5px solid var(--muted);flex:none}
+  .ck.on{background:var(--accent);border-color:var(--accent)}
+  .row s{color:var(--muted)}
+  .chip{margin-left:auto;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+  .btn{background:var(--ink);color:var(--bg);border:0;border-radius:var(--br);padding:11px;font:600 13px var(--font);margin-top:4px}
+  .sw{display:flex;gap:4px}.sw span{flex:1;height:14px;border-radius:4px;box-shadow:0 0 0 1px var(--border)}
+
+  /* Direction tokens: the only part most runs edit. */
+  .d1{--bg:#fff;--surface:#f6f6f7;--ink:#0b0b0c;--muted:#76767c;--line:#ececee;--accent:#0b0b0c;
+      --font:Inter,ui-sans-serif,system-ui;--hw:600;--hs:24px;--track:-.03em;--r:10px;--br:8px;--ckr:4px;--gap:12px;--case:uppercase;--cardline:0}
+  .d2{--bg:#f7f3ec;--surface:#fffdf8;--ink:#2b2621;--muted:#8a8178;--line:#e7dfd3;--accent:#c2552d;
+      --font:"New York",ui-serif,Georgia,serif;--hw:500;--hs:28px;--track:-.01em;--r:14px;--br:999px;--ckr:50%;--gap:14px;--case:none;--cardline:1px solid #e7dfd3}
+  .d3{--bg:#f2f2f7;--surface:#fff;--ink:#111;--muted:#8e8e93;--line:#ededf0;--accent:#007aff;
+      --font:-apple-system,"SF Pro Text",system-ui;--hw:700;--hs:28px;--track:-.02em;--r:16px;--br:14px;--ckr:50%;--gap:10px;--case:none;--cardline:0}
+</style>
+</head><body>
+<div class="grid">
+  <div class="col">
+    <div class="tag">A · Quiet mono <b>(Recommended)</b></div>
+    <div class="refs">Linear, Things 3: ink-only chrome, colour is data</div>
+    <div class="phone d1">
+      <div class="sb"><span>9:41</span><span>100%</span></div>
+      <p class="h">Today</p><p class="sub">3 of 5 done</p>
+      <div class="card"><div class="k">Streak</div><div class="v">12 days</div><div class="bar"><i></i></div></div>
+      <div>
+        <div class="row"><span class="ck on"></span><s>Morning run</s><span class="chip">7:00</span></div>
+        <div class="row"><span class="ck"></span>Read 20 pages<span class="chip">Evening</span></div>
+        <div class="row"><span class="ck"></span>No sugar</div>
+      </div>
+      <button class="btn">Add habit</button>
+    </div>
+    <div class="sw d1"><span style="background:var(--bg)"></span><span style="background:var(--surface)"></span><span style="background:var(--muted)"></span><span style="background:var(--ink)"></span><span style="background:var(--accent)"></span></div>
+  </div>
+
+  <div class="col">
+    <div class="tag">B · Warm editorial</div>
+    <div class="refs">Headspace, Airbnb: paper tone, serif titles, one warm accent</div>
+    <div class="phone d2">
+      <div class="sb"><span>9:41</span><span>100%</span></div>
+      <p class="h">Today</p><p class="sub">3 of 5 done</p>
+      <div class="card"><div class="k">Streak</div><div class="v">12 days</div><div class="bar"><i></i></div></div>
+      <div>
+        <div class="row"><span class="ck on"></span><s>Morning run</s><span class="chip">7:00</span></div>
+        <div class="row"><span class="ck"></span>Read 20 pages<span class="chip">Evening</span></div>
+        <div class="row"><span class="ck"></span>No sugar</div>
+      </div>
+      <button class="btn">Add habit</button>
+    </div>
+    <div class="sw d2"><span style="background:var(--bg)"></span><span style="background:var(--surface)"></span><span style="background:var(--muted)"></span><span style="background:var(--ink)"></span><span style="background:var(--accent)"></span></div>
+  </div>
+
+  <div class="col">
+    <div class="tag">C · Soft native</div>
+    <div class="refs">Apple Reminders, Weather: grouped cards, system blue</div>
+    <div class="phone d3">
+      <div class="sb"><span>9:41</span><span>100%</span></div>
+      <p class="h">Today</p><p class="sub">3 of 5 done</p>
+      <div class="card"><div class="k">Streak</div><div class="v">12 days</div><div class="bar"><i></i></div></div>
+      <div class="card" style="padding:0 12px">
+        <div class="row"><span class="ck on"></span><s>Morning run</s><span class="chip">7:00</span></div>
+        <div class="row"><span class="ck"></span>Read 20 pages<span class="chip">Evening</span></div>
+        <div class="row"><span class="ck"></span>No sugar</div>
+      </div>
+      <button class="btn" style="background:var(--accent);color:#fff">Add habit</button>
+    </div>
+    <div class="sw d3"><span style="background:var(--bg)"></span><span style="background:var(--surface)"></span><span style="background:var(--muted)"></span><span style="background:var(--ink)"></span><span style="background:var(--accent)"></span></div>
+  </div>
+</div>
+</body></html>

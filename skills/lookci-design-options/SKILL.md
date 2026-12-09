@@ -13,9 +13,9 @@ Write down the **flagged element**: screen, what is wrong in one line, and its r
 
 Name the **niche** in two words (`habit tracker`, `banking app`) and the **pattern** in two more (`settings row`, `empty state`, `paywall header`).
 
-If the app repo has `.claude/skills/<repo>-design/SKILL.md`, read it: its rules bind every option.
+If the app repo has `.claude/skills/<repo>-design/SKILL.md`, read it: its rules bind every option. Without one, lookci's default rules ([`skills/lookci/design-rules.md`](../lookci/design-rules.md)) bind every option instead.
 
-Done when you have the crop, the rect, the niche, the pattern and the design-skill rules (or "no design skill").
+Done when you have the crop, the rect, the niche, the pattern and the rules that bind the options (the repo's design skill or the default rules).
 
 ## 2. Research the niche
 
@@ -32,12 +32,12 @@ Done when you have at least 3 references from at least 2 different apps, each wi
 
 Each option is a **different bet**, not a colour swap: for example, restructure (stack the text), remove (move the badge out), or relocate (a detail screen). Each one:
 - traces to at least one reference (`From: Streaks, HIG lists`);
-- follows the design-skill rules from step 1;
+- follows the rules from step 1;
 - is plain HTML and inline CSS, showing only the affected component, at the real pt size.
 
 Mark the option you would ship **Recommended**, with the reason in its trade-off.
 
-Done when every option has a reference, a one-line trade-off and passes the design-skill rules, and exactly one option is Recommended.
+Done when every option has a reference, a one-line trade-off and passes the rules from step 1, and exactly one option is Recommended.
 
 ## 4. Show the pick sheet
 

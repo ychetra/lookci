@@ -26,3 +26,18 @@ test("design-options skill researches the niche, then shows a pick sheet (D29)",
   const lookci = readFileSync(new URL("../skills/lookci/SKILL.md", import.meta.url), "utf8");
   assert.match(lookci, /skills\/lookci-design-options\/SKILL\.md/);
 });
+
+test("default design rules: a catalog of measurable slop tells every design skill falls back to (D30)", () => {
+  const read = (p: string) => readFileSync(new URL("../skills/" + p, import.meta.url), "utf8");
+  const rules = read("lookci/design-rules.md");
+  const ids = [...rules.matchAll(/^\| `([a-z0-9-]+)` \| [DSJ] \|/gm)].map(m => m[1]);
+  assert.ok(ids.length >= 20, `${ids.length} rules`);
+  assert.equal(new Set(ids).size, ids.length, "rule ids are unique");
+  for (const p of ["lookci-swarm/SKILL.md", "lookci-design-options/SKILL.md", "lookci-design-grill/SKILL.md"]) assert.match(read(p), /lookci\/design-rules\.md/, p);
+  assert.match(read("lookci-swarm/SKILL.md"), /no design skill: set a direction with lookci-design-grill/);
+  const grill = read("lookci-design-grill/SKILL.md");
+  assert.match(grill, /^---\nname: lookci-design-grill\ndescription: .+\n---/);
+  assert.match(grill, /-design\/SKILL\.md/);
+  assert.match(read("lookci-design-grill/template.html"), /^<!doctype html>/);
+  assert.match(read("lookci/SKILL.md"), /skills\/lookci-design-grill\/SKILL\.md/);
+});
