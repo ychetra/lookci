@@ -149,7 +149,7 @@ Interactive roles: `button, link, switch, checkbox, textfield, slider, tab, menu
 | `placeholder-copy` | slop | warn | Lorem ipsum, John/Jane Doe, TODO, `@email.com`-style stub address, Untitled, undefined/null/NaN, `$0.00` on 3+ elements |
 | `vague-error` | slop | suggest | "Something went wrong", "An error occurred", "Error" alone |
 
-Region concerns (D21) pick the checks their agent reads: `top` = insets, overlap; `bottom` = insets, overlap; `overflow` = clipped, layout, a11y (truncated); `pixel` = pixel; `slop` = contrast, a11y, copy, emoji-icon, placeholder-copy, vague-error; `design` (D28) = no check, judgement only (squint, three weakest details, the repo's `<repo>-design` skill rules). Agents split `insets`/`overlap` findings by rect: top if it starts in the upper half, bottom otherwise.
+Region concerns (D21) pick the checks their agent reads: `top` = insets, overlap; `bottom` = insets, overlap; `overflow` = clipped, layout, a11y (truncated); `pixel` = pixel; `slop` = contrast, a11y, copy, emoji-icon, placeholder-copy, vague-error; `design` (D28, D30) = no check, judgement only (squint, three weakest details, the repo's `<repo>-design` skill rules, else lookci's default rules in `skills/lookci/design-rules.md`, whose hits are `suggest`). Agents split `insets`/`overlap` findings by rect: top if it starts in the upper half, bottom otherwise.
 
 ### 3.6 Config (`lookci.yml`, trust boundary: strict schema, unknown keys are errors)
 
