@@ -1,6 +1,6 @@
 # lookci default design rules
 
-These are the tells of a generic, AI-made app screen. They apply to Flutter, SwiftUI, Compose, React Native and mobile web alike, because each rule is measured on what lookci captures for every stack: the screenshot (PNG) and the frame tree (role, label, rect in pt).
+These are the tells of a generic, AI-made app screen. They apply to Flutter, SwiftUI, Compose, React Native and mobile web alike, because each rule is measured on what lookci captures for every stack: the screenshot (PNG) and the frame tree (role, label, rect in pt). The interaction feedback rules at the end also read the app source and the Maestro flows, because haptics and sound never show in a capture.
 
 The design pass checks them **only when the app repo has no `<repo>-design` skill**. A repo design skill replaces this file. Sources and the reasoning behind each row: `docs/research/anti-slop-design-catalog.md` (D30).
 
@@ -10,13 +10,15 @@ The design pass checks them **only when the app repo has no `<repo>-design` skil
    - **D** means the frame tree alone decides it. Count, and quote the count.
    - **S** means measure pixels inside or around node rects. Mask image and photo nodes first, so user content is not read as the app's palette.
    - **J** means judgement. Use the counts from the D and S rows as evidence.
+   - **C** means read the app source with the grep table below. A grep hit is evidence, not proof: follow one wrapper (`useHaptics()`, a house `Button`) before you count it.
+   - **F** means compare two captures of one flow with exactly one tap between them (read the flow file to find it). Use only taps the owner's flows already make: lookci never adds a tap, because a tap can delete, send or pay. No such pair means skip the row.
 2. **Report every hit as `suggest`**, with the rule id, the rect and the measured value, for example `card-kit: 4 cards with 1pt border + 12pt shadow`. A default rule never fails a run and never becomes a fix task on its own.
 3. **The direction comes first.** After the hits, add the line `no design skill: set a direction with lookci-design-grill`. Only once a direction exists is a fix chosen, through `lookci-design-options`.
 4. **Thresholds are starting numbers.** Report a value close to a threshold as close, not as a hit.
 5. **Exempt platform idioms.** A pattern the platform draws by default is not a tell. That covers iOS Settings-style tiles in many saturated colours, the selected tab tint, iOS large titles, Material 2 all-caps buttons, and grouped-list section headers. Exempt empty, login, onboarding and paywall screens from `centred-stack`.
 6. **Don't repeat deterministic checks.** `lookci review` already covers contrast, tap targets, insets, clipping, overlap, emoji icons, placeholder copy and vague errors.
 
-You are done when every row has been checked against the screen, and every hit has an id, a rect and a measured value.
+You are done when every row has been checked, and every hit has an id, a measured value, and a rect (or `file:line` for a C row).
 
 ## Rules
 
@@ -57,3 +59,39 @@ You are done when every row has been checked against the screen, and every hit h
 | `echo-text` | D | Secondary text that repeats its title, or one string repeated in a container | Normalised label equality or containment between title and subtitle; repeats per parent | Any title echo; ≥ 3 repeats that are not list data |
 | `frozen-entrance` | S | Entrance animations seen as content still faded or offset after the screen settles | Two captures after settle: nodes whose alpha or position still changes; text at reduced opacity | Any |
 | `generic-screen` | J | The screen could belong to any app: hide the logo and it fits banking, fitness or to-do alike | Your verdict, citing the hits above | ≥ 3 of `template-palette`, `card-kit`, `icon-tile-rows`, `identical-card-grid`, `stat-strip`, `centred-stack`, or your judgement with the reason |
+
+## Interaction feedback rules
+
+Missing feedback is the common tell: a tap that changes nothing, a blank wait, an error that vanishes. Overuse comes second: a buzz on every tap, a toast for what the screen already shows. Unless the repo's `<repo>-design` skill has a feedback map, hold the app to this policy:
+
+- **Haptics through the platform's semantic API only**, for an outcome (success, error, a destructive action), a selection change, or a threshold crossed. A light click on an Android button is fine. Never raw vibration, and never a second haptic on a control that already plays one.
+- **Every tappable thing shows a pressed state**, and every wait over a moment shows its shape (a skeleton) or an indicator.
+- **No toast for an effect already on screen** unless it carries Undo. An error the user must act on sits next to its field or action.
+- **Sound only behind a setting**, and it respects the silent switch.
+
+Sources and the per-stack API list: `docs/research/interaction-feedback.md` (D31).
+
+| Stack | Haptic calls | Raw vibration | Tap with no pressed state | Alert, toast, sound |
+| --- | --- | --- | --- | --- |
+| SwiftUI / UIKit | `.sensoryFeedback(`, `UI*FeedbackGenerator` | `kSystemSoundID_Vibrate` | `.onTapGesture` on a non-`Button` view; `UITapGestureRecognizer` on a plain view | `.alert(`, `UIAlertController`, `AVAudioPlayer`, `AudioServicesPlaySystemSound` |
+| Compose / Views | `performHapticFeedback(` | `Vibrator`, `VibrationEffect.create*` | `indication = null`; `setOnClickListener` on a view with no selector background | `AlertDialog`, `Toast.makeText`, `SoundPool`, `MediaPlayer` |
+| Flutter | `HapticFeedback.` | `vibration` plugins | `GestureDetector(onTap:` around a visible control; `NoSplash` | `showDialog(`, `SnackBar(`, `SystemSound.play`, audio players |
+| React Native / Expo | `Haptics.*Async`, `performAndroidHapticsAsync` | `Vibration.vibrate`; `impactAsync` on an Android-only path | `TouchableWithoutFeedback`; `Pressable` with a plain style object | `Alert.alert(`, `ToastAndroid`, `expo-av`, `expo-audio` |
+| Web | (none on iOS Safari) | `navigator.vibrate` | `-webkit-tap-highlight-color: transparent` with no `:active` rule | `alert(`, `new Audio(` |
+
+Controls that already play a haptic: iOS `Toggle`, `Slider` and `Picker`; Cupertino switch, picker, slider, refresh and context menu; Compose `combinedClickable` long press; Flutter `InkWell` long press.
+
+| id | kind | Tell | Measure | Flag when |
+| --- | --- | --- | --- | --- |
+| `haptic-spray` | C | A haptic on every tap, scroll tick or navigation instead of on outcomes | Haptic call sites per file against its tap handlers; haptics inside a shared button wrapper | > 1 haptic per 3 tap handlers in a file, or any haptic in a button wrapper used app-wide |
+| `haptic-double` | C | A custom haptic on a control that already plays one | Haptic calls inside the change or long-press callback of a control from the list above | Any, unless that control's own haptic is turned off (`hapticFeedbackEnabled = false`, `enableFeedback: false`) |
+| `haptic-raw-vibrate` | C | Raw vibration as UI feedback, skipping the user's haptics setting | The raw vibration column | Any call in a tap, toggle or submit handler. Alarms, timers and incoming calls are fine |
+| `press-state-missing` | C | A tappable custom control with no pressed visual | The no-pressed-state column | Any match on something drawn as a button or row. A full-screen dismiss area is fine |
+| `alert-for-everything` | C | Modal alerts for routine messages and confirmations | Alert calls per screen file, and their titles and buttons | > 2 alerts in one screen file, or any OK-only alert on a success path |
+| `sound-without-optin` | C | UI sounds with no setting, or ignoring the silent switch | Sound calls in tap handlers; the iOS audio session category | A sound with no matching setting, or a `.playback` session for UI sounds. Android's default click sound is a platform idiom |
+| `dead-tap` | F | A tap on something that looks tappable changes nothing | Frame tree and pixels of the two captures around a tap on a button, link or cell | No change in tree, pixels or screen |
+| `loading-blank` | F | A blank frame before content, with no skeleton or indicator | A flow capture taken before its wait, against the one after | The first capture's content area is ≥ 90% one flat colour with no indicator, and the second has content |
+| `toast-for-visible-effect` | F | A success toast or snackbar repeating what the screen already shows | Tree diff around the tap: a new bottom bar with text, plus a visible change elsewhere | The bar has no action (no Undo), says saved, added, done, success or copied, and the change is already visible |
+| `spinner-for-known-shape` | S | A lone centred spinner where content of a known shape will appear | A small indicator (≤ 48pt) near the centre; no list or card nodes in the content area | The spinner is the only non-chrome element over ≥ 50% of the screen. A spinner inside a button is fine |
+| `haptic-silent-outcome` | J | A delete, payment or failed submit ends silently while the app uses haptics elsewhere | C evidence of haptic use; the submit, delete and pay handlers | The app has ≥ 1 haptic, and such a handler has no success or error haptic and no visible message |
+| `error-in-toast` | J | An error the user must fix shows only in a toast that disappears | The captures after a failing step in an existing flow | The only error text is a transient bottom bar; nothing sits next to the field or action |
