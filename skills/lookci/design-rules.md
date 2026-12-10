@@ -58,6 +58,10 @@ You are done when every row has been checked, and every hit has an id, a measure
 | `invented-proof` | D | Round social proof and figures with nothing to back them | Labels like "10,000+ users", "trusted by", "3x faster", or a ± percentage with no period or baseline next to it | Any. Whether the figure is real is the owner's call |
 | `echo-text` | D | Secondary text that repeats its title, or one string repeated in a container | Normalised label equality or containment between title and subtitle; repeats per parent | Any title echo; ≥ 3 repeats that are not list data |
 | `frozen-entrance` | S | Entrance animations seen as content still faded or offset after the screen settles | Two captures after settle: nodes whose alpha or position still changes; text at reduced opacity | Any |
+| `badge-drift` | D | A count badge floats beside its icon instead of on it | Badge rect against its icon rect | Badge centre outside the icon's top-right corner (±4pt) |
+| `late-limit` | D | A control lets you pick past a limit the app knows (stock, a max) and fails only after the tap | Tap the stepper or button up to the limit; read the next capture | An error after the tap while the control was still enabled |
+| `row-jump` | D | Rows move when you use a control inside one | Row rects before and after a stepper or toggle tap that adds or removes no row | Any row shifts > 2pt |
+| `hero-placeholder` | S | A shared-element transition flies a grey box instead of the photo | A capture mid-transition, forward and back | The flying rect is flat fill while both ends show an image |
 | `generic-screen` | J | The screen could belong to any app: hide the logo and it fits banking, fitness or to-do alike | Your verdict, citing the hits above | ≥ 3 of `template-palette`, `card-kit`, `icon-tile-rows`, `identical-card-grid`, `stat-strip`, `centred-stack`, or your judgement with the reason |
 
 ## Interaction feedback rules
