@@ -7,7 +7,7 @@
   "excludeFolders": ["docs/research", "docs/assets", "site", "src", "test", "node_modules"],
   "excludeFiles": ["01-lookci-v2-research-and-moat.md", "03-spec-outline.md", "06-ux-cases.md", "07-plan-modes-swarm-android.md", "08-ai-discovery-plan.md", "ai-discovery-checks.md", "design-references.md"],
   "rules": [
-    "Install from GitHub with npm i -g github:ychetra/lookci; it is not on npm yet.",
+    "Install from npm with npm i -g lookci.",
     "Register the MCP server with: claude mcp add --scope user lookci -- lookci mcp",
     "Agents use capture, diff and review; they never run lookci accept. Only a human accepts baselines.",
     "lookci never builds the app: point app.ios or app.android in lookci.yml at an existing build.",

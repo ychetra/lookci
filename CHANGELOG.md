@@ -26,4 +26,4 @@ First public release. Pre-alpha: iOS simulator only.
 
 ### Install
 
-- `npm i -g github:ychetra/lookci` until the npm release, then `npm i -g lookci`. Needs macOS, Xcode with an iOS simulator, Maestro, and Node ≥ 22.18.
+- `npm i -g lookci`. Needs macOS, Xcode with an iOS simulator, Maestro, and Node ≥ 22.18.
