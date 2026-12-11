@@ -14,7 +14,7 @@ Pixel + accessibility-tree diffs from the Maestro flows you already have. Claude
 
 </div>
 
-> **Status: pre-alpha.** The diff engine, store, CLI, MCP server, and real-simulator capture (Spike S1, [`docs/04`](docs/04-spike-s1-a11y-capture.md)) are built and verified end-to-end on iOS 26.3 + Maestro 2.13.0. Not on npm yet; install from GitHub with `npm i -g github:ychetra/lookci`.
+> **Status: pre-alpha.** The diff engine, store, CLI, MCP server, and real-simulator capture (Spike S1, [`docs/04`](docs/04-spike-s1-a11y-capture.md)) are built and verified end-to-end on iOS 26.3 + Maestro 2.13.0. Install it from npm with `npm i -g lookci`.
 
 ## See it catch a regression
 
@@ -54,7 +54,7 @@ lookci never builds your app. Point it at the `.app` your CI or Xcode already pr
 Needs macOS, Xcode with an iOS simulator, [Maestro](https://docs.maestro.dev), Node ≥ 22.18.
 
 ```sh
-npm i -g github:ychetra/lookci   # builds on install; npm release soon
+npm i -g lookci
 
 cd ~/your-app
 lookci init            # writes lookci.yml; set app, flows, device

@@ -94,7 +94,7 @@ export const guides: Guide[] = [
     title: "Visual testing for iOS with Claude Code, Cursor and Codex",
     description: "Add lookci as an MCP server to Claude Code, Cursor or Codex with one command, and let the agent capture, diff and review your iOS screens.",
     answer:
-      "Add the lookci MCP server to your agent, then ask it to capture, diff and review your iOS screens. In Claude Code run claude mcp add --scope user lookci -- lookci mcp, in Codex run codex mcp add lookci -- lookci mcp, and in Cursor open the install deeplink on the lookci home page. First install the CLI with npm i -g github:ychetra/lookci. The agent then calls capture, diff, screen, audit, review and explain_intent, and you stay in charge of lookci accept.",
+      "Add the lookci MCP server to your agent, then ask it to capture, diff and review your iOS screens. In Claude Code run claude mcp add --scope user lookci -- lookci mcp, in Codex run codex mcp add lookci -- lookci mcp, and in Cursor open the install deeplink on the lookci home page. First install the CLI with npm i -g lookci. The agent then calls capture, diff, screen, audit, review and explain_intent, and you stay in charge of lookci accept.",
     sections: [
       {
         h: "Steps",
