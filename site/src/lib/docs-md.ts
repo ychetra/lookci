@@ -74,7 +74,7 @@ Your agent checks its own UI. Only you accept it. Two lanes: the agent lane (age
 
 ## Setup
 
-Install: \`${INSTALL}\` (not on npm yet). Then register the server:
+Install: \`${INSTALL}\`. Then register the server:
 
 ${agentCommands.map((a) => `- ${a.label}: \`${a.cmd}\``).join("\n")}
 - Cursor, VS Code: stdio server, command \`lookci\`, args \`["mcp"]\` (one-click links on the home page).
