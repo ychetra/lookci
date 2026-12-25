@@ -13,3 +13,5 @@
 - [ ] `npm test && npm run typecheck && npm run build` pass
 - [ ] Added or updated a test for any behaviour change
 - [ ] Added before/after screenshots or output
+
+<!-- CodeRabbit reviews non-draft PRs targeting main automatically. Use @coderabbitai review to rerun one manually. -->
