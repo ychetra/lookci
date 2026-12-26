@@ -41,7 +41,7 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-          npm i -g github:ychetra/lookci
+          npm i -g lookci
 
       # Pin Xcode: its version is part of the fingerprint, and the image's default changes often.
       - name: Select Xcode
